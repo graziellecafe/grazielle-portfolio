@@ -14,11 +14,22 @@ interface BarbieZoomModalProps {
 interface SakuraCardProps {
   card: CardSakura;
   side: "left" | "right";
+  defaultLogoUrl?: string;
+  defaultLogoAlt?: string;
 }
 
-function SakuraCard({ card, side }: SakuraCardProps) {
+function SakuraCard({
+  card,
+  side,
+  defaultLogoUrl,
+  defaultLogoAlt,
+}: SakuraCardProps) {
   const [flipped, setFlipped] = useState(false);
   const [flipCount, setFlipCount] = useState(0);
+  const [logoErro, setLogoErro] = useState(false);
+
+  const logoUrl = card.logoUrl ?? defaultLogoUrl;
+  const logoAlt = card.logoAlt ?? defaultLogoAlt ?? card.titulo;
 
   const handleFlip = () => {
     setFlipped((prev) => !prev);
@@ -191,7 +202,7 @@ function SakuraCard({ card, side }: SakuraCardProps) {
           className={`preserve-3d relative h-full w-full transition-transform duration-700 ease-out ${
             flipped ? "rotate-y-180" : "group-hover:-translate-y-1"
           }`}>
-          {/* VERSO DA CARTA (layout original) */}
+          {/* VERSO DA CARTA (estado inicial) */}
           <div
             className="backface-hidden absolute inset-0 flex flex-col items-center justify-between overflow-hidden rounded-2xl border-2 border-pink-300 bg-gradient-to-b from-pink-100 via-rose-50 to-amber-50 bg-[length:100%_100%] bg-center bg-no-repeat p-4 text-center shadow-[0_10px_28px_rgba(236,72,153,0.32)] transition-shadow group-hover:shadow-[0_0_28px_rgba(244,114,182,0.7)]"
             style={{ backgroundImage: "url('/cards/card-verso.png')" }}>
@@ -213,19 +224,32 @@ function SakuraCard({ card, side }: SakuraCardProps) {
             </span>
           </div>
 
-          {/* FRENTE DA CARTA (revelada ao clicar) */}
+          {/* FRENTE DA CARTA (parte escrita revelada ao clicar) */}
           <div
             className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-amber-300 bg-gradient-to-b from-white via-pink-50 to-amber-50 bg-[length:100%_100%] bg-center bg-no-repeat p-4 shadow-[0_10px_32px_rgba(244,114,182,0.48)]"
             style={{ backgroundImage: "url('/cards/card-frente.png')" }}>
-            <div className="flex h-full flex-col justify-between rounded-xl bg-white/90 p-3 backdrop-blur-[2px]">
-              <div className="overflow-y-auto pr-0.5">
+            <div className="flex h-full min-h-0 flex-col justify-between rounded-xl bg-white/92 p-3 backdrop-blur-[2px]">
+              <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">
+                {/* Logo opcional (da profissão ou específica do card, em public/logos/) */}
+                {logoUrl && !logoErro && (
+                  <div className="mb-2 flex shrink-0 items-center justify-center border-b border-pink-100 pb-1.5">
+                    <img
+                      src={logoUrl}
+                      alt={logoAlt}
+                      draggable={false}
+                      onError={() => setLogoErro(true)}
+                      className="h-9 w-auto max-w-[130px] object-contain mix-blend-multiply select-none"
+                    />
+                  </div>
+                )}
+
                 <p className="text-[10px] font-semibold tracking-wider text-pink-500 uppercase">
                   {card.subtitulo}
                 </p>
                 <h4 className="mt-0.5 text-sm leading-snug font-bold text-zinc-800">
                   {card.titulo}
                 </h4>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-700">
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-700">
                   {card.descricao}
                 </p>
 
@@ -238,7 +262,7 @@ function SakuraCard({ card, side }: SakuraCardProps) {
                 )}
               </div>
 
-              <div className="mt-2 flex items-center justify-between border-t border-pink-200 pt-1.5 text-[10px] font-semibold text-pink-600">
+              <div className="mt-2 flex shrink-0 items-center justify-between border-t border-pink-200 pt-1.5 text-[10px] font-semibold text-pink-600">
                 <span>Carta {card.numero}</span>
                 <span>Virar ↺</span>
               </div>
@@ -295,7 +319,13 @@ export function BarbieZoomModal({
           {cardsEsquerda.length > 0 && (
             <div className="relative z-10 flex flex-wrap justify-center gap-4 lg:flex-col">
               {cardsEsquerda.map((card) => (
-                <SakuraCard key={card.numero} card={card} side="left" />
+                <SakuraCard
+                  key={card.numero}
+                  card={card}
+                  side="left"
+                  defaultLogoUrl={profissao.logoUrl}
+                  defaultLogoAlt={profissao.logoAlt}
+                />
               ))}
             </div>
           )}
@@ -467,7 +497,13 @@ export function BarbieZoomModal({
           {cardsDireita.length > 0 && (
             <div className="relative z-10 flex flex-wrap justify-center gap-4 lg:flex-col">
               {cardsDireita.map((card) => (
-                <SakuraCard key={card.numero} card={card} side="right" />
+                <SakuraCard
+                  key={card.numero}
+                  card={card}
+                  side="right"
+                  defaultLogoUrl={profissao.logoUrl}
+                  defaultLogoAlt={profissao.logoAlt}
+                />
               ))}
             </div>
           )}
