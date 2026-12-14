@@ -1,9 +1,9 @@
-export interface CardProfissao {
-  id: number;
-  badge: string;
+export interface CardSakura {
+  numero: string;
   titulo: string;
   subtitulo: string;
   descricao: string;
+  itens?: string[];
 }
 
 export interface ProfissaoBarbie {
@@ -11,236 +11,296 @@ export interface ProfissaoBarbie {
   nome: string;
   ano: string;
   local: string;
-  resumo: string;
-  imagemUrl: string;
-  imagemZoomUrl?: string;
-  isNamasteIndia?: boolean;
-  cards: CardProfissao[];
+  zoomImagemUrl: string;
+  /** Centro (%) da cena dentro de mapa-trilha.png para zoom provisório antes de existir o arquivo -zoom.jpg */
+  fallbackCentro: {
+    x: number;
+    y: number;
+  };
+  cards: CardSakura[];
 }
+
+export const MAPA_TRILHA_SRC = "/barbies/mapa-trilha.png";
 
 export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
   {
     id: 1,
     nome: "Secretária Administrativa",
     ano: "2018",
-    local: "Escola de Idiomas & Clínica Médica",
-    resumo:
-      "Atuação na rotina administrativa, atendimento ao público, organização de agendas e suporte operacional em escola de idiomas e clínica médica.",
-    imagemUrl: "/barbies/1-secretaria.jpg",
-    imagemZoomUrl: "/barbies/1-secretaria-zoom.jpg",
+    local: "Administração & Atendimento",
+    zoomImagemUrl: "/barbies/1-secretaria-zoom.jpg",
+    fallbackCentro: { x: 28, y: 12 },
     cards: [
       {
-        id: 101,
-        badge: "01",
-        titulo: "Secretária de Escola de Inglês",
-        subtitulo: "Atendimento, Matrículas e Rotina Escolar",
+        numero: "01",
+        titulo: "Rotinas Administrativas",
+        subtitulo: "Organização & Processos",
         descricao:
-          "Recepção de alunos e responsáveis, realização de matrículas, organização de turmas e apoio administrativo à equipe pedagógica.",
+          "Gestão de agendas, documentos, planilhas e organização do fluxo diário de atendimento.",
       },
       {
-        id: 102,
-        badge: "02",
-        titulo: "Secretária de Clínica Médica",
-        subtitulo: "Agendamentos, Recepção e Prontuários",
+        numero: "02",
+        titulo: "Comunicação & Suporte",
+        subtitulo: "Atendimento ao Público",
         descricao:
-          "Gestão de agendas médicas, acolhimento de pacientes, confirmação de consultas e controle administrativo de prontuários.",
+          "Desenvolvimento de escuta ativa, clareza na comunicação e resolução rápida de imprevistos.",
       },
     ],
   },
   {
     id: 2,
-    nome: "Counselor YMCA (Savannah, EUA)",
-    ano: "2019",
-    local: "Savannah, Geórgia • EUA",
-    resumo:
-      "Experiência internacional em acampamentos da YMCA em Savannah (EUA), conduzindo atividades ao ar livre com crianças e treinando novos membros.",
-    imagemUrl: "/barbies/2-ymca-savannah.jpg",
-    imagemZoomUrl: "/barbies/2-ymca-savannah-zoom.jpg",
+    nome: "Intercâmbio para Savannah (YMCA Camp)",
+    ano: "2019", // ajuste para o ano exato se preferir
+    local: "Savannah, Geórgia — EUA",
+    zoomImagemUrl: "/barbies/2-ymca-savannah-zoom.jpg",
+    fallbackCentro: { x: 73, y: 19 },
     cards: [
       {
-        id: 201,
-        badge: "01",
-        titulo: "Counselor de Camp",
-        subtitulo: "Atividades ao Ar Livre e Tirolesa",
+        numero: "01",
+        titulo: "Camp Counselor",
+        subtitulo: "Liderança & Recreação",
         descricao:
-          "Supervisão de grupos, condução de dinâmicas, esportes e tirolesa com foco em segurança, acolhimento e integração.",
+          "Supervisão de crianças e condução de atividades ao ar livre, esportes e dinâmicas de equipe em ambiente internacional.",
       },
       {
-        id: 202,
-        badge: "02",
-        titulo: "Capacitação & Treinamento",
-        subtitulo: "Preparação de Novos Membros",
+        numero: "02",
+        titulo: "Imersão Cultural",
+        subtitulo: "Autonomia & Inglês",
         descricao:
-          "Apoio no treinamento prático e cultural de novos counselors para atuação nos acampamentos nos Estados Unidos.",
+          "Vivência prática de comunicação em inglês, adaptabilidade e colaboração com pessoas de diferentes países.",
       },
     ],
   },
   {
     id: 3,
-    nome: "Universidade Viva Inkiri — Piracanga (Bahia)",
-    ano: "2016",
-    local: "Piracanga, Maraú • Bahia",
-    resumo:
-      "Vivência comunitária e artística em Piracanga na Bahia, unindo expressão corporal, teatro, crochê, música e convivência sustentável.",
-    imagemUrl: "/barbies/3-piracanga-bahia.jpg",
-    imagemZoomUrl: "/barbies/3-piracanga-bahia-zoom.jpg",
+    nome: "Piracanga • Viva Inkiri",
+    ano: "2016", // ajuste para o ano exato se preferir
+    local: "Piracanga, Bahia",
+    zoomImagemUrl: "/barbies/3-piracanga-bahia-zoom.jpg",
+    fallbackCentro: { x: 27, y: 31 },
     cards: [
       {
-        id: 301,
-        badge: "01",
-        titulo: "Artes Cênicas & Movimento",
-        subtitulo: "Teatro e Tecido Acrobático",
+        numero: "01",
+        titulo: "Arte & Movimento",
+        subtitulo: "Tecido Acrobático, Teatro & Música",
         descricao:
-          "Práticas corporais, expressão cênica e movimento em ambiente comunitário conectado à natureza.",
+          "Experiência voltada à expressão corporal, criatividade, escuta e trabalho coletivo na comunidade Viva Inkiri.",
       },
       {
-        id: 302,
-        badge: "02",
-        titulo: "Artesanato & Vida em Comunidade",
-        subtitulo: "Crochê, Música e Convivência",
+        numero: "02",
+        titulo: "Trabalhos Manuais",
+        subtitulo: "Crochê & Autoconhecimento",
         descricao:
-          "Criação manual com crochê, vivências musicais e troca coletiva na comunidade de Piracanga.",
+          "Conexão entre paciência, foco artesanal e sustentabilidade no cotidiano em comunidade.",
       },
     ],
   },
   {
     id: 4,
-    nome: "Apoio em Sistemas Fotovoltaicos",
-    ano: "2020",
-    local: "Energia Solar • Engenharia",
-    resumo:
-      "Apoio técnico em projetos e sistemas de energia solar fotovoltaica, leitura de plantas e acompanhamento de estruturas elétricas.",
-    imagemUrl: "/barbies/4-fotovoltaicos.jpg",
-    imagemZoomUrl: "/barbies/4-fotovoltaicos-zoom.jpg",
+    nome: "Estágio Engenharia Elétrica",
+    ano: "2020", // ajuste para o ano exato se preferir
+    local: "Sistemas Fotovoltaicos",
+    zoomImagemUrl: "/barbies/4-estagio-eletrica-zoom.jpg",
+    fallbackCentro: { x: 75, y: 39 },
     cards: [
       {
-        id: 401,
-        badge: "01",
-        titulo: "Sistemas Fotovoltaicos",
-        subtitulo: "Módulos Solares e Dimensionamento",
+        numero: "01",
+        titulo: "Energia Solar",
+        subtitulo: "Apoio em Sistemas Fotovoltaicos",
         descricao:
-          "Apoio na análise de arranjos fotovoltaicos, documentação técnica e organização de informações de projeto.",
+          "Suporte técnico na leitura de plantas, dimensionamento e acompanhamento de projetos de energia solar.",
       },
       {
-        id: 402,
-        badge: "02",
-        titulo: "Leitura de Plantas",
-        subtitulo: "Segurança e Normas Técnicas",
+        numero: "02",
+        titulo: "Prática de Engenharia",
+        subtitulo: "Projetos & Documentação",
         descricao:
-          "Conferência de esquemas, EPIs e boas práticas aplicadas a instalações elétricas e solares.",
+          "Contato direto com documentação técnica, normas elétricas e viabilidade de instalações.",
       },
     ],
   },
   {
     id: 5,
-    nome: "Monitora: Engenharia Elétrica",
+    nome: "Monitora e Tutora em SEP1 e Eletrônica de Potência",
     ano: "2021",
-    local: "UFOP • Engenharia Elétrica",
-    resumo:
-      "Monitoria acadêmica em Engenharia Elétrica, apoiando estudantes em conceitos fundamentais, resolução de exercícios e organização de estudos.",
-    imagemUrl: "/barbies/5-monitora-eletrica.jpg",
-    imagemZoomUrl: "/barbies/5-monitora-eletrica-zoom.jpg",
+    local: "UFOP — Engenharia Elétrica",
+    zoomImagemUrl: "/barbies/5-monitora-ufop-zoom.jpg",
+    fallbackCentro: { x: 26, y: 48 },
     cards: [
       {
-        id: 501,
-        badge: "01",
-        titulo: "Sistemas Elétricos de Potência",
-        subtitulo: "Monitoria e Apoio Acadêmico",
+        numero: "01",
+        titulo: "Didática Técnica",
+        subtitulo: "SEP1 & Eletrônica de Potência",
         descricao:
-          "Explicação de conceitos teóricos, revisão de listas de exercícios e tira-dúvidas com os alunos.",
+          "Apoio a estudantes na resolução de exercícios, revisão de circuitos elétricos, ligações trifásicas (Y/Δ) e análise de sistemas.",
       },
       {
-        id: 502,
-        badge: "02",
-        titulo: "Didática & Mentoria",
-        subtitulo: "Comunicação Técnica Clara",
+        numero: "02",
+        titulo: "Ensino & Liderança",
+        subtitulo: "Plantões & Acompanhamento",
         descricao:
-          "Tradução de temas complexos de engenharia elétrica para explicações acessíveis e estruturadas.",
+          "Consolidação de base teórica forte ao traduzir conceitos complexos de engenharia em explicações acessíveis.",
       },
     ],
   },
   {
     id: 6,
-    nome: "Diretora — Assistência Estudantil",
-    ano: "2022",
-    local: "Representação e Políticas Estudantis",
-    resumo:
-      "Atuação na liderança e defesa da assistência estudantil, inclusão social, direitos humanos e permanência de estudantes.",
-    imagemUrl: "/barbies/6-assistencia-estudantil.jpg",
-    imagemZoomUrl: "/barbies/6-assistencia-estudantil-zoom.jpg",
+    nome: "Liderança na Prática — Fundação Estudar",
+    ano: "2021", // ajuste para o ano exato se preferir
+    local: "Fundação Estudar",
+    zoomImagemUrl: "/barbies/6-fundacao-estudar-zoom.jpg",
+    fallbackCentro: { x: 73, y: 55 },
     cards: [
       {
-        id: 601,
-        badge: "01",
-        titulo: "Assistência Estudantil",
-        subtitulo: "Permanência e Apoio Coletivo",
-        descricao:
-          "Articulação de pautas voltadas ao acolhimento, bolsas, moradia e condições dignas de estudo.",
+        numero: "01",
+        titulo: "Mentoria & 4 Pilares",
+        subtitulo: "Metodologia na Prática",
+        descricao: "Atuação como mentora apresentando os objetivos do curso:",
+        itens: [
+          "1. Mentalidade de Sonho Grande para objetivos ambiciosos.",
+          "2. Execução com foco, simplicidade e eficácia.",
+          "3. Conexão com pessoas talentosas e diversas.",
+          "4. Equilíbrio entre criatividade, inovação e pragmatismo.",
+        ],
       },
       {
-        id: 602,
-        badge: "02",
-        titulo: "Direitos Humanos & Inclusão",
-        subtitulo: "Mobilização e Representatividade",
-        descricao:
-          "Promoção de espaços inclusivos, escuta ativa da comunidade acadêmica e construção coletiva.",
+        numero: "02",
+        titulo: "Operação & Bastidores",
+        subtitulo: "Vendas & Patrocínios",
+        descricao: "Participação ativa na viabilização completa das turmas:",
+        itens: [
+          "Equipe de vendas e divulgação do programa.",
+          "Pesquisa e prospecção de patrocinadores.",
+          "Cadastro e credenciamento dos participantes.",
+          "Suporte direto nas dinâmicas e atividades do curso.",
+        ],
       },
     ],
   },
   {
     id: 7,
-    nome: "Desenvolvedora de Software",
-    ano: "Atual",
-    local: "Front-end & Full-stack • Web e Mobile",
-    resumo:
-      "Desenvolvimento de aplicações web e mobile com React, TypeScript, Node.js e C#, com foco em arquitetura limpa, qualidade e experiência do usuário.",
-    imagemUrl: "/barbies/7-desenvolvedora-software.jpg",
-    imagemZoomUrl: "/barbies/7-desenvolvedora-software-zoom.jpg",
+    nome: "Diretório Acadêmico — RENOVA D.A e INTEGRA D.A",
+    ano: "2022",
+    local: "Diretoria de Assistência Estudantil • UFOP",
+    zoomImagemUrl: "/barbies/7-diretorio-academico-zoom.jpg",
+    fallbackCentro: { x: 25, y: 63 },
     cards: [
       {
-        id: 701,
-        badge: "01",
-        titulo: "Front-end & UI",
-        subtitulo: "React, TypeScript e Tailwind",
+        numero: "01",
+        titulo: "Assistência Estudantil",
+        subtitulo: "Acolhimento & Permanência",
         descricao:
-          "Construção de interfaces responsivas, componentes reutilizáveis e interações fluidas no navegador.",
+          "Atuação na Diretoria de Assistência Estudantil ouvindo demandas e construindo iniciativas de apoio aos alunos.",
       },
       {
-        id: 702,
-        badge: "02",
-        titulo: "Back-end & Integrações",
-        subtitulo: "Node.js, C# e APIs",
+        numero: "02",
+        titulo: "Direitos Humanos & Inclusão",
+        subtitulo: "Representação Coletiva",
         descricao:
-          "Desenvolvimento de serviços, regras de negócio, integração com bancos de dados e boas práticas de engenharia.",
+          "Articulação com a comunidade acadêmica em pautas de diversidade, inclusão social e direitos estudantis.",
       },
     ],
   },
   {
     id: 8,
+    nome: "Iniciação Científica — UFOP",
+    ano: "2022 – 2023", // ajuste para o ano exato se preferir
+    local: "Controle e Automação • Engenharia Elétrica",
+    zoomImagemUrl: "/barbies/8-iniciacao-cientifica-zoom.jpg",
+    fallbackCentro: { x: 74, y: 70 },
+    cards: [
+      {
+        numero: "01",
+        titulo: "Tema da Pesquisa",
+        subtitulo: "Processos de Moagem",
+        descricao:
+          "“Análise da eficiência de desacopladores e técnicas de projeto de controladores PI SISO para processos de moagem.”",
+      },
+      {
+        numero: "02",
+        titulo: "Controle & Automação",
+        subtitulo: "Modelagem & Simulação",
+        descricao:
+          "Comparação de estratégias de controle industrial, análise de desempenho dinâmico e rigor científico na Engenharia Elétrica.",
+      },
+    ],
+  },
+  {
+    id: 9,
+    nome: "Desenvolvedora de Software FullStack",
+    ano: "2021 – 2025",
+    local: "dti digital & Thoughtworks",
+    zoomImagemUrl: "/barbies/9-dev-fullstack-zoom.jpg",
+    fallbackCentro: { x: 26, y: 78 },
+    cards: [
+      {
+        numero: "01",
+        titulo: "dti digital",
+        subtitulo: "Estágio Fullstack",
+        descricao:
+          "Desenvolvimento com React, Node.js, C# e .NET em projetos web, automação de leitura do DOU e rastreamento de uso de plugin Adobe Photoshop.",
+      },
+      {
+        numero: "02",
+        titulo: "Thoughtworks — Front-end",
+        subtitulo: "React & Storybook",
+        descricao:
+          "Manutenção de plataforma de e-commerce para a GAP e criação de documentação de componentes React com Storybook.",
+      },
+      {
+        numero: "03",
+        titulo: "Thoughtworks — Fullstack",
+        subtitulo: "C#/.NET Core & React",
+        descricao:
+          "Desenvolvimento de módulos para a IPSOS e refatoração de aplicações para a Corteva em times ágeis.",
+      },
+    ],
+  },
+  {
+    id: 10,
     nome: "Thoughtworks University (TWU — Índia)",
     ano: "2025",
     local: "Pune, Índia",
-    resumo:
-      "Imersão internacional de quatro semanas em Pune, na Índia, vivenciando engenharia colaborativa, cultura global e troca técnica.",
-    imagemUrl: "/barbies/8-twu-india-namaste.jpg",
-    imagemZoomUrl: "/barbies/8-twu-india-namaste-zoom.jpg",
-    isNamasteIndia: true,
+    zoomImagemUrl: "/barbies/10-twu-india-zoom.jpg",
+    fallbackCentro: { x: 74, y: 85 },
     cards: [
       {
-        id: 801,
-        badge: "01",
-        titulo: "TWU Pune • Índia",
-        subtitulo: "Imersão Global e Cultura",
+        numero: "01",
+        titulo: "Imersão Global",
+        subtitulo: "4 semanas em Pune",
         descricao:
-          "Troca intercultural intensa e colaboração com times de diferentes países durante o programa em Pune.",
+          "Programa internacional de formação em engenharia de software colaborando diariamente com times multiculturais.",
       },
       {
-        id: 802,
-        badge: "02",
-        titulo: "Práticas Técnicas",
-        subtitulo: "Engenharia Ágil em Equipe",
+        numero: "02",
+        titulo: "Práticas de Engenharia",
+        subtitulo: "Qualidade & Agilidade",
         descricao:
-          "Trabalho em pares, entrega contínua, resolução conjunta de desafios e evolução técnica contínua.",
+          "Aprofundamento em boas práticas de desenvolvimento, testes, pair programming e entrega contínua de valor.",
+      },
+    ],
+  },
+  {
+    id: 11,
+    nome: "AI Engineer and Fullstack",
+    ano: "Atual",
+    local: "Back-end & Engenharia de IA",
+    zoomImagemUrl: "/barbies/11-ai-engineer-zoom.jpg",
+    fallbackCentro: { x: 29, y: 91 },
+    cards: [
+      {
+        numero: "01",
+        titulo: "Engenharia de Software",
+        subtitulo: "Back-end & FullStack",
+        descricao:
+          "Evolução contínua em arquitetura back-end, estruturas de dados, algoritmos e aplicações escaláveis com C#/.NET, Node.js, TypeScript e React.",
+      },
+      {
+        numero: "02",
+        titulo: "Engenharia de IA",
+        subtitulo: "Próximo Capítulo",
+        descricao:
+          "Estudos aplicados em fluxos com inteligência artificial, agentes, RAG e integração de LLMs a produtos reais.",
       },
     ],
   },
