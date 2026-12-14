@@ -25,4 +25,16 @@ Barbie em destaque com zoom suave na cena, sem halo/brilho rosa ao redor;
 Cards no estilo Sakura pastel com numeração 01, 02... e ícone ilustrado central.
 
 Para ajustar o código no seu projeto (src/components/GardenPath.tsx e src/components/BarbieZoomModal.tsx): podemos transformar o BarbieZoomModal.tsx em um zoom direto na cena da etapa (sem fundo escuro tapando o jardim inteiro e sem moldura pesada ao redor da boneca), com os cards no estilo pastel com numeração 01, 02 e ícone central, todos girando juntos no mesmo tempo (duration-700) e mantendo o movimento de namastê na etapa da Índia.
+
+
+Onde você edita o texto de cada profissão
+Você edita todos os títulos, anos e descrições em src/data/profissoes.ts, dentro do array PROFISSOES_BARBIE:
+
+TypeScript
+{
+  id: 6,
+  nome: "Diretora — Assistência Estudantil", // <- edite o título aqui
+  ano: "2022",                               // <- edite o ano aqui
+  ...
+}
 */
