@@ -12,7 +12,7 @@ body {
 
 /* Utilitários 3D para o giro das cartas Sakura Card Captors */
 .perspective-1000 {
-  perspective: 1000px;
+  perspective: 1200px;
 }
 
 .preserve-3d {
@@ -26,4 +26,96 @@ body {
 
 .rotate-y-180 {
   transform: rotateY(180deg);
+}
+
+/* Zoom suave da personagem surgindo sobre o jardim */
+@keyframes barbieZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-barbie-zoom {
+  animation: barbieZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Flash de luz rosa claro girando continuamente nas linhas finas */
+@keyframes pinkFlashOrbit {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-pink-flash {
+  animation: pinkFlashOrbit 4.2s linear infinite;
+}
+
+.animate-card-orbit {
+  animation: pinkFlashOrbit 4.8s linear infinite;
+}
+
+/* Brilhos suaves de estrelinhas */
+@keyframes sparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkleTwinkle 2.8s ease-in-out infinite;
+}
+
+/* Halo fino cor-de-rosa expandindo ao clicar para virar a carta */
+@keyframes sakuraLineBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+.animate-sakura-burst {
+  animation: sakuraLineBurst 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Linha luminosa cor-de-rosa percorrendo o contorno do card ao girar */
+@keyframes sakuraOrbitLine {
+  0% {
+    stroke-dashoffset: 620;
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.animate-sakura-line {
+  stroke-dasharray: 180 440;
+  animation: sakuraOrbitLine 0.75s ease-out forwards;
 }

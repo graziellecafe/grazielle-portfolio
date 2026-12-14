@@ -12,7 +12,7 @@ export interface ProfissaoBarbie {
   ano: string;
   local: string;
   zoomImagemUrl: string;
-  /** Centro (%) da cena dentro de mapa-trilha.png para zoom provisório antes de existir o arquivo -zoom.jpg */
+  /** Centro (%) da cena dentro de mapa-trilha.png para zoom provisório antes de existir o PNG individual */
   fallbackCentro: {
     x: number;
     y: number;
@@ -49,10 +49,10 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
   },
   {
     id: 2,
-    nome: "Intercâmbio para Savannah (YMCA Camp)",
-    ano: "2019", // ajuste para o ano exato se preferir
+    nome: "Counselor YMCA — Savannah, Georgia (EUA)",
+    ano: "2019",
     local: "Savannah, Geórgia — EUA",
-    zoomImagemUrl: "/barbies/2-ymca-savannah-zoom.jpg",
+    zoomImagemUrl: "/barbies/2-ymca-savannah-zoom.png",
     fallbackCentro: { x: 73, y: 19 },
     cards: [
       {
@@ -74,9 +74,9 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
   {
     id: 3,
     nome: "Piracanga • Viva Inkiri",
-    ano: "2016", // ajuste para o ano exato se preferir
+    ano: "2016",
     local: "Piracanga, Bahia",
-    zoomImagemUrl: "/barbies/3-piracanga-bahia-zoom.jpg",
+    zoomImagemUrl: "/barbies/3-piracanga-bahia-zoom.png",
     fallbackCentro: { x: 27, y: 31 },
     cards: [
       {
@@ -98,9 +98,9 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
   {
     id: 4,
     nome: "Estágio Engenharia Elétrica",
-    ano: "2020", // ajuste para o ano exato se preferir
+    ano: "2020",
     local: "Sistemas Fotovoltaicos",
-    zoomImagemUrl: "/barbies/4-estagio-eletrica-zoom.jpg",
+    zoomImagemUrl: "/barbies/4-estagio-eletrica-zoom.png",
     fallbackCentro: { x: 75, y: 39 },
     cards: [
       {
@@ -124,7 +124,7 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
     nome: "Monitora e Tutora em SEP1 e Eletrônica de Potência",
     ano: "2021",
     local: "UFOP — Engenharia Elétrica",
-    zoomImagemUrl: "/barbies/5-monitora-ufop-zoom.jpg",
+    zoomImagemUrl: "/barbies/5-monitora-ufop-zoom.png",
     fallbackCentro: { x: 26, y: 48 },
     cards: [
       {
@@ -146,9 +146,9 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
   {
     id: 6,
     nome: "Liderança na Prática — Fundação Estudar",
-    ano: "2021", // ajuste para o ano exato se preferir
+    ano: "2021",
     local: "Fundação Estudar",
-    zoomImagemUrl: "/barbies/6-fundacao-estudar-zoom.jpg",
+    zoomImagemUrl: "/barbies/6-fundacao-estudar-zoom.png",
     fallbackCentro: { x: 73, y: 55 },
     cards: [
       {
@@ -182,7 +182,7 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
     nome: "Diretório Acadêmico — RENOVA D.A e INTEGRA D.A",
     ano: "2022",
     local: "Diretoria de Assistência Estudantil • UFOP",
-    zoomImagemUrl: "/barbies/7-diretorio-academico-zoom.jpg",
+    zoomImagemUrl: "/barbies/7-diretorio-academico-zoom.png",
     fallbackCentro: { x: 25, y: 63 },
     cards: [
       {
@@ -204,9 +204,9 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
   {
     id: 8,
     nome: "Iniciação Científica — UFOP",
-    ano: "2022 – 2023", // ajuste para o ano exato se preferir
+    ano: "2022 – 2023",
     local: "Controle e Automação • Engenharia Elétrica",
-    zoomImagemUrl: "/barbies/8-iniciacao-cientifica-zoom.jpg",
+    zoomImagemUrl: "/barbies/8-iniciacao-cientifica-zoom.png",
     fallbackCentro: { x: 74, y: 70 },
     cards: [
       {
@@ -230,7 +230,7 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
     nome: "Desenvolvedora de Software FullStack",
     ano: "2021 – 2025",
     local: "dti digital & Thoughtworks",
-    zoomImagemUrl: "/barbies/9-dev-fullstack-zoom.jpg",
+    zoomImagemUrl: "/barbies/9-dev-fullstack-zoom.png",
     fallbackCentro: { x: 26, y: 78 },
     cards: [
       {
@@ -261,7 +261,7 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
     nome: "Thoughtworks University (TWU — Índia)",
     ano: "2025",
     local: "Pune, Índia",
-    zoomImagemUrl: "/barbies/10-twu-india-zoom.jpg",
+    zoomImagemUrl: "/barbies/10-twu-india-zoom.png",
     fallbackCentro: { x: 74, y: 85 },
     cards: [
       {
@@ -285,7 +285,7 @@ export const PROFISSOES_BARBIE: ProfissaoBarbie[] = [
     nome: "AI Engineer and Fullstack",
     ano: "Atual",
     local: "Back-end & Engenharia de IA",
-    zoomImagemUrl: "/barbies/11-ai-engineer-zoom.jpg",
+    zoomImagemUrl: "/barbies/11-ai-engineer-zoom.png",
     fallbackCentro: { x: 29, y: 91 },
     cards: [
       {

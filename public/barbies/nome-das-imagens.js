@@ -36,5 +36,23 @@ TypeScript
   nome: "Diretora — Assistência Estudantil", // <- edite o título aqui
   ano: "2022",                               // <- edite o ano aqui
   ...
+
+
+
+
+  │   │   ├── 1-secretaria-zoom.jpg              ← manter (já existe)
+│   │   ├── 2-ymca-savannah-zoom.jpg           ← manter (já existe)
+│   │   ├── 3-piracanga-bahia-zoom.jpg         ← adicionar depois (zoom automático provisório já funciona)
+│   │   ├── 4-estagio-eletrica-zoom.jpg        ← adicionar depois
+│   │   ├── 5-monitora-ufop-zoom.jpg           ← adicionar depois
+│   │   ├── 6-fundacao-estudar-zoom.jpg        ← adicionar depois
+│   │   ├── 7-diretorio-academico-zoom.jpg     ← adicionar depois
+│   │   ├── 8-iniciacao-cientifica-zoom.jpg    ← adicionar depois
+│   │   ├── 9-dev-fullstack-zoom.jpg           ← adicionar depois
+│   │   ├── 10-twu-india-zoom.jpg              ← adicionar depois
+│   │   └── 11-ai-engineer-zoom.jpg            ← adicionar depois
+│   └── cards/
+│       ├── card-verso.png                     ← manter (verso da carta Sakura)
+│       └── card-frente.png
 }
 */
