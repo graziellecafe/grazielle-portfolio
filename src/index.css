@@ -1,73 +1,86 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
 }
 
-body {
-  background-color: #fdf2f8;
-  font-family: "Poppins", sans-serif;
-  margin: 0;
-}
-
-/* Utilitários 3D para o giro das cartas Sakura Card Captors */
-.perspective-1000 {
-  perspective: 1200px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
-}
-
-/* Zoom suave da personagem surgindo sobre o jardim */
 @keyframes barbieZoomIn {
   0% {
     opacity: 0;
-    transform: scale(0.72) translateY(20px);
+    transform: scale(0.45);
+    filter: brightness(1.35) drop-shadow(0 0 28px rgba(244, 114, 182, 0.9));
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
   }
 }
 
-.animate-barbie-zoom {
-  animation: barbieZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Flash de luz rosa claro girando continuamente nas linhas finas */
-@keyframes pinkFlashOrbit {
+@keyframes sakuraBurst {
   0% {
-    stroke-dashoffset: 100;
+    opacity: 0.95;
+    transform: scale(0.92);
   }
   100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+@keyframes sakuraLine {
+  0% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes cardOrbit {
+  0% {
     stroke-dashoffset: 0;
   }
+  100% {
+    stroke-dashoffset: -100;
+  }
 }
 
-.animate-pink-flash {
-  animation: pinkFlashOrbit 4.2s linear infinite;
+@keyframes pinkFlash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
 }
 
-.animate-card-orbit {
-  animation: pinkFlashOrbit 4.8s linear infinite;
-}
-
-/* Brilhos suaves de estrelinhas */
-@keyframes sparkleTwinkle {
+@keyframes sparkle {
   0%,
   100% {
-    opacity: 0.25;
-    transform: scale(0.75);
+    opacity: 0.35;
+    transform: scale(0.85);
   }
   50% {
     opacity: 1;
@@ -75,47 +88,96 @@ body {
   }
 }
 
-.animate-sparkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sparkleTwinkle 2.8s ease-in-out infinite;
+@keyframes sakuraSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(1.8deg) translateX(3px);
+  }
 }
 
-/* Halo fino cor-de-rosa expandindo ao clicar para virar a carta */
-@keyframes sakuraLineBurst {
-  0% {
-    opacity: 0;
-    transform: scale(0.94);
+@keyframes sakuraSwaySlow {
+  0%,
+  100% {
+    transform: rotate(1.3deg) translateX(0px);
   }
-  25% {
-    opacity: 1;
+  50% {
+    transform: rotate(-1.7deg) translateX(-3px);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
   }
   100% {
+    transform: translate3d(60px, 105vh, 0) rotate(260deg);
     opacity: 0;
-    transform: scale(1.14);
   }
+}
+
+.animate-barbie-zoom {
+  animation: barbieZoomIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-sakura-burst {
-  animation: sakuraLineBurst 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Linha luminosa cor-de-rosa percorrendo o contorno do card ao girar */
-@keyframes sakuraOrbitLine {
-  0% {
-    stroke-dashoffset: 620;
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
+  animation: sakuraBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-sakura-line {
-  stroke-dasharray: 180 440;
-  animation: sakuraOrbitLine 0.75s ease-out forwards;
+  animation: sakuraLine 0.7s ease-out forwards;
+}
+
+.animate-card-orbit {
+  animation: cardOrbit 6.5s linear infinite;
+}
+
+.animate-pink-flash {
+  animation: pinkFlash 7s linear infinite;
+}
+
+.animate-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkle 2.6s ease-in-out infinite;
+}
+
+.animate-sakura-wind {
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: sakuraSway 6s ease-in-out infinite;
+}
+
+.animate-sakura-wind-slow {
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: sakuraSwaySlow 7.8s ease-in-out infinite;
+}
+
+.animate-petal-fall {
+  will-change: transform, opacity;
+  animation: petalFall 11s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-barbie-zoom,
+  .animate-sakura-burst,
+  .animate-sakura-line,
+  .animate-card-orbit,
+  .animate-pink-flash,
+  .animate-sparkle,
+  .animate-sakura-wind,
+  .animate-sakura-wind-slow,
+  .animate-petal-fall {
+    animation: none;
+  }
 }
