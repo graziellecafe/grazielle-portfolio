@@ -3,6 +3,7 @@ import { Navbar, type PageKey } from "./components/Navbar";
 import { SobreMim } from "./pages/SobreMim";
 import { Profissoes } from "./pages/Profissoes";
 import { Portfolio } from "./pages/Portfolio";
+import { Contatos } from "./pages/Contatos";
 
 export function App() {
   const [activePage, setActivePage] = useState<PageKey>("sobre");
@@ -18,6 +19,7 @@ export function App() {
       )}
       {activePage === "profissoes" && <Profissoes />}
       {activePage === "portfolio" && <Portfolio />}
+      {activePage === "contatos" && <Contatos />}
     </div>
   );
 }

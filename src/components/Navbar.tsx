@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 
-export type PageKey = "sobre" | "profissoes" | "portfolio";
+export type PageKey = "sobre" | "profissoes" | "portfolio" | "contatos";
 
 interface NavbarProps {
   activePage: PageKey;
@@ -13,6 +13,7 @@ const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: "sobre", label: "Sobre Mim" },
   { key: "profissoes", label: "Profissões" },
   { key: "portfolio", label: "Portfólio" },
+  { key: "contatos", label: "Contatos" },
 ];
 
 const SOCIAL_LINKS = [
