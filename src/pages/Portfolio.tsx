@@ -75,7 +75,7 @@ function CardProjeto({
   return (
     <div
       onClick={!isCenter ? onSelect : undefined}
-      className={`absolute top-1/2 left-1/2 w-[90vw] max-w-[400px] -translate-x-1/2 -translate-y-1/2 transition-all duration-500 ease-out sm:w-[400px] ${positionClasses}`}>
+      className={`absolute w-[90vw] max-w-[400px] transition-all duration-500 ease-out sm:w-[400px] ${positionClasses}`}>
       {/* Brilho mágico ao redor da carta central */}
       {isCenter && (
         <div className="pointer-events-none absolute -inset-2.5 -z-10 animate-pulse rounded-[2rem] bg-gradient-to-tr from-pink-400/50 via-amber-200/60 to-pink-500/50 blur-xl" />
@@ -225,7 +225,7 @@ export function Portfolio() {
 
       {/* Palco do carrossel de 3 cartas */}
       <main className="relative z-20 mx-auto flex max-w-6xl flex-col items-center px-4 pt-4 pb-16">
-        <div className="relative h-[520px] w-full sm:h-[550px]">
+        <div className="relative flex h-[520px] w-full items-center justify-center sm:h-[550px]">
           {/* Seta Esquerda */}
           <button
             type="button"
