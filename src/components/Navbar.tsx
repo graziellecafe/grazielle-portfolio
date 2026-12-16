@@ -1,60 +1,164 @@
-import { FaGithub, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 
-export function Navbar() {
+export type PageKey = "sobre" | "profissoes";
+
+interface NavbarProps {
+  activePage: PageKey;
+  onNavigate: (page: PageKey) => void;
+}
+
+export function Navbar({ activePage, onNavigate }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleSelect = (page: PageKey) => {
+    onNavigate(page);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <header className="sticky top-4 z-40 mx-auto flex w-[94%] max-w-5xl items-center justify-between rounded-2xl border border-pink-200/80 bg-white/90 px-6 py-3.5 shadow-md backdrop-blur-md">
-      <a
-        href="#topo"
-        className="flex items-center gap-2.5 text-2xl text-pink-500 transition hover:text-pink-600 md:text-3xl">
-        <span className="font-barbie tracking-wide drop-shadow-xs">
-          Grazielle Profissões
-        </span>
-      </a>
+    <nav className="sticky top-0 z-40 w-full border-b border-pink-200/80 bg-white/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        {/* LOGO BARBIE + SAKURA */}
+        <button
+          type="button"
+          onClick={() => handleSelect("sobre")}
+          className="flex items-center gap-2 text-left focus:outline-none">
+          <span className="text-2xl leading-none">🌸</span>
+          <div className="flex flex-col leading-none">
+            <span
+              className="text-2xl text-pink-500 drop-shadow-sm sm:text-[26px]"
+              style={{ fontFamily: "'Pacifico', cursive" }}>
+              Grazi Café
+            </span>
+            <span
+              className="mt-0.5 text-[9px] font-bold tracking-[0.22em] text-amber-600"
+              style={{ fontFamily: "'Cinzel Decorative', serif" }}>
+              ✦ DEV & AI ✦
+            </span>
+          </div>
+        </button>
 
-      <nav className="hidden items-center gap-7 text-sm font-medium text-zinc-600 md:flex">
-        <a href="#sobre" className="transition hover:text-pink-600">
-          Sobre Mim
-        </a>
-        <a
-          href="#caminho"
-          className="border-b-2 border-pink-500 pb-0.5 font-semibold text-pink-600">
-          Profissões
-        </a>
-        <a href="#projetos" className="transition hover:text-pink-600">
-          Projetos
-        </a>
-        <a href="#contato" className="transition hover:text-pink-600">
-          Contato
-        </a>
-      </nav>
+        {/* LINKS DESKTOP */}
+        <div className="hidden items-center gap-2 md:flex">
+          <button
+            type="button"
+            onClick={() => handleSelect("sobre")}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+              activePage === "sobre"
+                ? "bg-pink-500 text-white shadow-sm"
+                : "text-slate-700 hover:bg-pink-50 hover:text-pink-600"
+            }`}>
+            Sobre Mim
+          </button>
 
-      {/* Atualize os links abaixo com seus perfis */}
-      <div className="flex items-center gap-3 text-zinc-600">
-        <a
-          href="https://github.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub"
-          className="rounded-lg p-1.5 transition hover:bg-pink-50 hover:text-pink-600">
-          <FaGithub size={16} aria-hidden="true" />
-        </a>
-        <a
-          href="https://linkedin.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="LinkedIn"
-          className="rounded-lg p-1.5 transition hover:bg-pink-50 hover:text-pink-600">
-          <FaLinkedinIn size={16} aria-hidden="true" />
-        </a>
-        <a
-          href="https://instagram.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Instagram"
-          className="rounded-lg p-1.5 transition hover:bg-pink-50 hover:text-pink-600">
-          <FaInstagram size={16} aria-hidden="true" />
-        </a>
+          <button
+            type="button"
+            onClick={() => handleSelect("profissoes")}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+              activePage === "profissoes"
+                ? "bg-pink-500 text-white shadow-sm"
+                : "text-slate-700 hover:bg-pink-50 hover:text-pink-600"
+            }`}>
+            Profissões
+          </button>
+        </div>
+
+        {/* REDES SOCIAIS DESKTOP */}
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href="https://github.com/graziellecafe"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="text-slate-600 transition hover:text-pink-500">
+            <FaGithub className="h-5 w-5" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/graziellecafe"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="text-slate-600 transition hover:text-pink-500">
+            <FaLinkedin className="h-5 w-5" />
+          </a>
+          <a
+            href="https://www.instagram.com/grazielle.cafe"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            className="text-slate-600 transition hover:text-pink-500">
+            <FaInstagram className="h-5 w-5" />
+          </a>
+        </div>
+
+        {/* BOTÃO MENU MOBILE */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Abrir menu"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-pink-50 text-pink-600 md:hidden">
+          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
-    </header>
+
+      {/* MENU DROPDOWN MOBILE */}
+      {menuOpen && (
+        <div className="border-t border-pink-100 bg-white/95 px-4 py-4 md:hidden">
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => handleSelect("sobre")}
+              className={`w-full rounded-xl px-4 py-2.5 text-left text-sm font-semibold ${
+                activePage === "sobre"
+                  ? "bg-pink-500 text-white"
+                  : "text-slate-700 hover:bg-pink-50"
+              }`}>
+              Sobre Mim
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelect("profissoes")}
+              className={`w-full rounded-xl px-4 py-2.5 text-left text-sm font-semibold ${
+                activePage === "profissoes"
+                  ? "bg-pink-500 text-white"
+                  : "text-slate-700 hover:bg-pink-50"
+              }`}>
+              Profissões
+            </button>
+          </div>
+
+          <div className="mt-4 flex items-center gap-4 border-t border-pink-100 pt-3">
+            <a
+              href="https://github.com/graziellecafe"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="text-slate-600 hover:text-pink-500">
+              <FaGithub className="h-5 w-5" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/graziellecafe"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="text-slate-600 hover:text-pink-500">
+              <FaLinkedin className="h-5 w-5" />
+            </a>
+            <a
+              href="https://www.instagram.com/graziellecafe"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="text-slate-600 hover:text-pink-500">
+              <FaInstagram className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+      )}
+    </nav>
   );
 }
