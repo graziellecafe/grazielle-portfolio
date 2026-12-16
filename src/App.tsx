@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Navbar, type PageKey } from "./components/Navbar";
 import { SobreMim } from "./pages/SobreMim";
 import { Profissoes } from "./pages/Profissoes";
+import { Portfolio } from "./pages/Portfolio";
 
 export function App() {
   const [activePage, setActivePage] = useState<PageKey>("sobre");
@@ -12,11 +13,11 @@ export function App() {
         <Navbar activePage={activePage} onNavigate={setActivePage} />
       </div>
 
-      {activePage === "sobre" ? (
+      {activePage === "sobre" && (
         <SobreMim onIrParaTrilha={() => setActivePage("profissoes")} />
-      ) : (
-        <Profissoes />
       )}
+      {activePage === "profissoes" && <Profissoes />}
+      {activePage === "portfolio" && <Portfolio />}
     </div>
   );
 }
